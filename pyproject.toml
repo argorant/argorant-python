@@ -1,0 +1,42 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "argorant"
+version = "0.1.0"
+description = "Argorant API client with LangChain and CrewAI tools: look up companies, find people, find and check work emails."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [{ name = "Argorant" }]
+keywords = ["argorant", "b2b", "email finder", "email verification", "company data", "langchain", "crewai", "agents", "tools"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Software Development :: Libraries",
+]
+dependencies = ["httpx>=0.25"]
+
+[project.optional-dependencies]
+langchain = ["langchain-core>=0.3"]
+crewai = ["crewai>=0.100"]
+test = ["pytest>=8"]
+
+[project.urls]
+Homepage = "https://argorant.com"
+Documentation = "https://docs.argorant.com"
+"API reference" = "https://argorant.com/api/v1/openapi.json"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/argorant"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
